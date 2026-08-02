@@ -1,0 +1,118 @@
+
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Quotex Signal Generator</h1>
+        
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Market Data</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="assetSelect" class="form-label">Select Asset</label>
+                            <select class="form-select" id="assetSelect">
+                                <option value="EURUSD_otc">EUR/USD</option>
+                                <option value="GBPUSD_otc">GBP/USD</option>
+                                <option value="AUDCAD_otc">AUD/CAD</option>
+                                <option value="BTCUSD_otc">BTC/USD</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="timeframe" class="form-label">Timeframe</label>
+                            <select class="form-select" id="timeframe">
+                                <option value="60">1 Minute</option>
+                                <option value="300">5 Minutes</option>
+                                <option value="900">15 Minutes</option>
+                            </select>
+                        </div>
+                        <button id="connectBtn" class="btn btn-primary w-100">Connect to Quotex</button>
+                    </div>
+                </div>
+                
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5>Indicators</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="rsiCheck" checked="">
+                            <label class="form-check-label" for="rsiCheck">RSI</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="macdCheck" checked="">
+                            <label class="form-check-label" for="macdCheck">MACD</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="bbCheck" checked="">
+                            <label class="form-check-label" for="bbCheck">Bollinger Bands</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="maCheck" checked="">
+                            <label class="form-check-label" for="maCheck">Moving Average</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="priceActionCheck">
+                            <label class="form-check-label" for="priceActionCheck">Price Action</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="orderBlockCheck">
+                            <label class="form-check-label" for="orderBlockCheck">Order Block</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5>Price Chart</h5>
+                        <div id="connectionStatus" class="badge bg-danger">Disconnected</div>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="priceChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+                
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5>Trading Signals</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="signalContainer">
+                            <div class="alert alert-info">No signals available yet. Connect to Quotex to start receiving signals.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5>Signal Accuracy</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="progress mb-2">
+                            <div id="accuracyBar" class="progress-bar" role="progressbar" style="width: 0%">0%</div>
+                        </div>
+                        <div class="row text-center">
+                            <div class="col">
+                                <h6>Total Signals</h6>
+                                <p id="totalSignals">0</p>
+                            </div>
+                            <div class="col">
+                                <h6>Winning Signals</h6>
+                                <p id="winningSignals">0</p>
+                            </div>
+                            <div class="col">
+                                <h6>Accuracy</h6>
+                                <p id="accuracyValue">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    
+
